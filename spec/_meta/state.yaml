@@ -1,0 +1,137 @@
+version: "1.0"
+
+workflow:
+  current_stage: freeze
+  overall_status: frozen
+  started_at: "2026-03-23T00:00:00Z"
+  last_updated_at: "2026-03-23T00:00:00Z"
+
+gates:
+  frame:
+    status: completed
+    completed_at: "2026-03-23T00:00:00Z"
+    exit_criteria:
+      problem_statement: true
+      target_user: true
+      primary_job: true
+      non_goals: true
+      constraints: true
+      success_signal: true
+      major_decision_candidates: true
+  research:
+    status: completed
+    completed_at: "2026-03-23T00:00:00Z"
+    exit_criteria:
+      major_decisions_identified: true
+      all_major_decisions_researched: true
+  decide:
+    status: completed
+    completed_at: "2026-03-23T00:00:00Z"
+    exit_criteria:
+      all_decisions_resolved: true
+      deferred_have_unblock_conditions: true
+      open_questions_classified: true
+  synthesize:
+    status: completed
+    completed_at: "2026-03-23T00:00:00Z"
+    exit_criteria:
+      artifact_set_created: true
+      no_duplicate_definitions: true
+      cross_references_consistent: true
+      terminology_consistent: true
+  validate:
+    status: completed
+    completed_at: "2026-03-23T00:00:00Z"
+    exit_criteria:
+      no_blocking_contradictions: true
+      key_terms_defined: true
+      implementation_checklist_passed: true
+      open_questions_separated: true
+      validator_approved: true
+  freeze:
+    status: completed
+    completed_at: "2026-03-23T00:00:00Z"
+    exit_criteria:
+      no_blocking_open_questions: true
+      change_control_rule_stated: true
+      user_approved: true
+
+decisions:
+  major:
+    - id: "d-001"
+      summary: "Product form: Claude Code native workflow kit, not standalone app"
+      status: accepted
+    - id: "d-002"
+      summary: "Workflow stages: 6-stage linear (Frame/Research/Decide/Synthesize/Validate/Freeze)"
+      status: accepted
+    - id: "d-003"
+      summary: "Research enforcement: All major decisions require full research (5 deliverables per decision-policy.md)"
+      status: accepted
+    - id: "d-004"
+      summary: "Decision gate: Major decisions enter Research, minor decisions skip to Decide"
+      status: accepted
+    - id: "d-005"
+      summary: "State storage: spec/_meta/state.yaml as canonical gate-judgment SSOT"
+      status: accepted
+    - id: "d-006"
+      summary: "Agent structure: Orchestrator + Researcher + Validator (3 agents total)"
+      status: accepted
+    - id: "d-007"
+      summary: "Skill interface: 3 user-facing skills (/spec, /spec-status, /spec-change)"
+      status: accepted
+    - id: "d-008"
+      summary: "Post-freeze changes: Editorial (direct) vs Substantive (change record + re-entry)"
+      status: accepted
+    - id: "d-009"
+      summary: "Gap detection: Checklist + periodic summary + hard interrupts"
+      status: accepted
+    - id: "d-010"
+      summary: "Document consumption: Same repo, same Claude Code session continues to implementation"
+      status: accepted
+    - id: "d-011"
+      summary: "Document format: Claude Code optimized (structured, 500-line limit, YAML frontmatter)"
+      status: accepted
+  minor:
+    - id: "d-100"
+      summary: "File naming: lowercase, hyphen-separated"
+      status: recorded
+    - id: "d-101"
+      summary: "Decision ID format: d-NNN zero-padded"
+      status: recorded
+    - id: "d-102"
+      summary: "Timestamp format: ISO 8601"
+      status: recorded
+
+open_questions:
+  - id: "q-001"
+    question: "CLAUDE.md content design"
+    blocker: false
+    raised_at_stage: decide
+    resolved: false
+  - id: "q-002"
+    question: "Skill prompt content (SKILL.md text)"
+    blocker: false
+    raised_at_stage: decide
+    resolved: false
+  - id: "q-003"
+    question: "Agent prompt content (agent definition text)"
+    blocker: false
+    raised_at_stage: decide
+    resolved: false
+  - id: "q-004"
+    question: "Target project spec document set (what Spec Builder outputs for other projects)"
+    blocker: false
+    raised_at_stage: decide
+    resolved: false
+  - id: "q-005"
+    question: "Spec-to-implementation bridge mechanism"
+    blocker: false
+    raised_at_stage: decide
+    resolved: false
+  - id: "q-006"
+    question: "Multi-session continuity reliability"
+    blocker: false
+    raised_at_stage: decide
+    resolved: false
+
+changes: []
