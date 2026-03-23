@@ -1,5 +1,7 @@
 # First Pilot Report - Reading Log CLI
 
+**Classification: Author validation (not independent observation).** This pilot was conducted by the same session that built the kit. Findings confirm mechanical correctness but do not constitute independent usability evidence.
+
 Date: 2026-03-23
 Seed idea: "Personal reading log CLI — record books, rate, tag, search, show stats"
 Kit used: v1 baseline (7 required files)

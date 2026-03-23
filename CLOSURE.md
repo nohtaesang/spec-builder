@@ -6,6 +6,12 @@ Closed: 2026-03-23
 
 Spec Builder v1 is a Claude Code native workflow kit that produces implementation-ready SSOT specification documents. v1 has been designed, implemented, validated, and closed.
 
+## Validation Classification
+
+All validation performed to date (dogfooding, 3 seed idea tests, reading log pilot) was conducted by the same author/session that built the kit. This is **author validation**, not independent observation. Author validation confirms internal consistency and mechanical correctness, but does not confirm usability by independent users or sessions. Independent observation requires separate users or separate Claude Code sessions with no shared context.
+
+v1.1 착수 조건: independent observation 3건 이상에서 동일 문제가 반복 관측될 것.
+
 ## Portability Caveat
 
 v1 is closed but NOT fully standalone-portable. The /spec SKILL.md references `spec/state-schema.md` for state.yaml initialization, but state-schema.md is not included in the required baseline (7 files). In consumer projects, the Orchestrator must infer the state.yaml schema from inline context in SKILL.md rather than reading an explicit schema file. This is not a fatal runtime failure — the SKILL.md contains enough inline information for a capable Orchestrator to initialize state.yaml correctly. However, it relies on inference rather than specification, which contradicts the "copy and start" portability claim. This is tracked as P-01 (portability blocker) in BACKLOG.md and is the sole v1.1 priority candidate.

@@ -1,5 +1,9 @@
 # Validation Evidence - Spec Builder v1
 
+## Validation Classification
+
+**All tests below are author validation, not independent observation.** They were conducted by the same Claude Code session that designed and built the kit. Author validation confirms internal consistency, gate mechanics, and state management correctness. It does not confirm usability by independent users or separate sessions. Independent observation is required before v1.1 착수.
+
 ## Test Method
 
 Each test starts from a clean project folder with the Spec Builder kit copied in and state.yaml removed. The SKILL.md instructions are followed manually by an Orchestrator (Claude Code session). Subagents (Researcher, Validator) are invoked via the Agent tool.
