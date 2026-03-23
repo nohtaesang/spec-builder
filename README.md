@@ -1,4 +1,4 @@
-# Spec Builder v1
+# Spec Builder v1 (closed, not fully standalone-portable)
 
 A Claude Code workflow kit that produces implementation-ready SSOT specification documents before any code is written.
 
@@ -28,6 +28,10 @@ v1 does NOT cover:
 ## Installation
 
 Copy files into your new project's root.
+
+### Portability Note
+
+v1 is closed but not fully standalone-portable. The /spec SKILL.md references `spec/state-schema.md` for state.yaml initialization, but this file is not in the required set. The Orchestrator can infer the schema from inline SKILL.md content. This is a known portability degradation (P-01), not a fatal failure. See KNOWN_LIMITATIONS.md for details.
 
 ### Required Files (v1 will not work without these)
 

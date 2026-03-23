@@ -1,8 +1,12 @@
 # Spec Builder v1 — Baseline Manifest
 
+## Portability Status
+
+**v1 is closed but not fully standalone-portable.** The required baseline (7 files below) enables the workflow to run, but the /spec SKILL.md references `spec/state-schema.md` for state.yaml initialization, and state-schema.md is not in the required set. The Orchestrator can infer the schema from SKILL.md inline content, but this is inference-based, not specification-based. See P-01 in BACKLOG.md.
+
 ## Baseline Definition
 
-This manifest defines the minimum set of files that constitute a deployable Spec Builder v1 kit. Copying the required files into a new project folder enables immediate use of `/spec`.
+This manifest defines the minimum set of files that constitute a deployable Spec Builder v1 kit. Copying the required files into a new project folder enables use of `/spec`, with the portability caveat noted above.
 
 ## Required Files
 
